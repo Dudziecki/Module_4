@@ -1,7 +1,6 @@
-/* Exercise:
-
+/*
+    Exercise:
     Given the data, define the interface "User" and use it accordingly.
-
 */
 
 export type User = {
@@ -30,12 +29,11 @@ function logPerson(user: User) {
 console.log('Users:');
 users.forEach(logPerson);
 
-/* Exercise:
-
+/*
+    Exercise:
     Type "Person" is missing, please define it and use
-it in persons array and logPerson function in order to fix
-all the TS errors.
-
+    it in persons array and logPerson function in order to fix
+    all the TS errors.
 */
 
 interface User {
@@ -52,7 +50,7 @@ interface Admin {
 
 export type Person = Admin | User;
 
-const persons: Person[] /* <- Person[] */ = [
+const persons: Person[] = [
     {
         name: 'Max Mustermann',
         age: 25,
@@ -81,7 +79,8 @@ function logPerson2(user: Person) {
 
 persons.forEach(logPerson2);
 
-/* Exercise:
+/*
+    Exercise:
     Fix type errors in logPerson function.
     logPerson function should accept both User and Admin
     and should output relevant information according to
@@ -137,13 +136,12 @@ export function logPerson(person: Person) {
 
 persons.forEach(logPerson);
 
+/*
+     Exercise:
+     Figure out how to help TypeScript understand types in
+     this situation and apply necessary fixes.
+*/
 
-// Exercise:
-//
-//     Figure out how to help TypeScript understand types in
-// this situation and apply necessary fixes.
-//
-// */
 interface User {
     type: 'user';
     name: string;
@@ -194,7 +192,8 @@ console.log();
 console.log('Users:');
 persons.filter(isUser).forEach(logPerson);
 
-/* Exercise:
+/*
+    Exercise:
     Without duplicating type structures, modify
     filterUsers function definition so that we can
     pass only those criteria which are needed,
